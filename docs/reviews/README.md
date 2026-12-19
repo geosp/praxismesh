@@ -10,7 +10,8 @@ working-tree diff default, in-session fixes, accepted-finding closure and early 
 completion. Gate reviews never fix their own findings. Run tests and verification
 before ticking phase tasks; invoke review/verification explicitly while boxes remain
 open, then resume impl-plan after the coordinator approves closure. A missing
-reviewer or open Blocker prevents PASS; Majors require a fix or evidence-backed contest.
+reviewer or open Blocker prevents PASS; a Major needs a fix, an evidence-backed contest, or the owner's
+acceptance or deferral.
 
 For implementation gates, pass `<base>..<code_sha>` to the reviewers and use only
 committed contract/code files. Do not use the shared skill's working-tree diff brief.
@@ -31,8 +32,8 @@ Record both the standard evidence report below and the summary in the plan's rev
    - for work not tied to a phase, `docs/reviews/general-<topic>/...`
 5. **Verdict.**
    - **FAIL** if any Blocker is open or any reviewer did not run.
-   - Every Major must be fixed or contested with evidence before a PASS.
-   - Nits do not block.
+   - Every Major must be fixed, contested with evidence, or accepted or deferred by the owner before a PASS.
+   - Minors and Nits do not block.
    - Verification uses `pass`, `fail` or `blocked` (see the `verify-phase` skill). Blocked is never counted as passed (§8).
 6. **No fixing by reviewers.** Reviewer and verifier subagents never change the work. The coordinator applies fixes, then starts new fresh subagents for the re-check. They get the correction list only after recording their own assessment, or the round is explicitly labeled a targeted follow-up (§0.3).
 7. **Light tier (Phases 0-2).** One coordinator runs the implementation-review subagents and then the verifier against the same `code_sha`. Independence between those two is knowingly waived; independence from the implementer is not (§7.0). From Phase 3A on, they run in separate sessions.
